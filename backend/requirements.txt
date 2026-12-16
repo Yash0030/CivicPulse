@@ -18,5 +18,5 @@ requests==2.32.3
 cloudinary==1.44.0
 roboflow==1.1.61
 supervision==0.25.1
-opencv-python==4.11.0.86
+opencv-python-headless==4.10.0.84
 numpy
