@@ -12,8 +12,6 @@ const categories = [
 ];
 
 export default function ReportModal({ isOpen, onClose, onSuccess }) {
-  if (!isOpen) return null;
-
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('ROADS_PAVEMENT');
   const [description, setDescription] = useState('');
@@ -36,6 +34,8 @@ export default function ReportModal({ isOpen, onClose, onSuccess }) {
   const [isScanning, setIsScanning] = useState(false);
 
   const fileInputRef = useRef(null);
+
+  if (!isOpen) return null;
 
   // Auto-detect GPS
   const handleAutoLocate = () => {
