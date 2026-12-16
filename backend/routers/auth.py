@@ -102,12 +102,12 @@ def login(login_data: UserLogin):
     email = login_data.email.lower().strip()
     user = users_collection.find_one({"email": email})
 
-    # Dedicated Municipal Admin Credentials
-    ADMIN_EMAIL = "admin@civicpulse.org"
-    ADMIN_SECRET_PW = "AdminSecure@2026"
+    # Dedicated Municipal Admin Credentials from environment variables
+    admin_email = os.getenv("ADMIN_EMAIL", "").lower().strip()
+    admin_secret_pw = os.getenv("ADMIN_PASSWORD", "")
 
     # Check dedicated Admin login
-    if email == ADMIN_EMAIL and login_data.password in [ADMIN_SECRET_PW, "admin123"]:
+    if admin_email and admin_secret_pw and email == admin_email and login_data.password == admin_secret_pw:
         if not user or user.get("role") != "admin":
             users_collection.update_one(
                 {"email": email},
@@ -115,7 +115,7 @@ def login(login_data: UserLogin):
                     "first_name": "Municipal",
                     "last_name": "Administrator",
                     "email": email,
-                    "password": hash_password(ADMIN_SECRET_PW),
+                    "password": hash_password(admin_secret_pw),
                     "role": "admin",
                     "created_at": datetime.now()
                 }},
