@@ -78,10 +78,13 @@ class LocalCollection:
                 self.inserted_id = inserted_id
         return InsertResult(doc["_id"])
 
-    def update_one(self, query: dict, update: dict):
+    def update_one(self, query: dict, update: dict, upsert: bool = False):
         item = self.find_one(query)
         if not item:
-            return
+            if not upsert:
+                return
+            item = {k: v for k, v in query.items() if not isinstance(v, dict)}
+            self.insert_one(item)
         if "$set" in update:
             for k, v in update["$set"].items():
                 item[k] = v
