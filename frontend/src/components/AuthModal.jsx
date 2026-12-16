@@ -3,8 +3,6 @@ import { X, Lock, Mail, ShieldAlert, ShieldCheck, User, KeyRound, AlertTriangle 
 import { api } from '../api';
 
 export default function AuthModal({ isOpen, onClose, onAuthSuccess, initialPortal = 'citizen' }) {
-  if (!isOpen) return null;
-
   const [activePortal, setActivePortal] = useState(initialPortal); // 'citizen' | 'admin'
   const [isLogin, setIsLogin] = useState(true);
   const [firstName, setFirstName] = useState('');
@@ -25,6 +23,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, initialPorta
       setPassword('');
     }
   }, [initialPortal, isOpen]);
+
+  if (!isOpen) return null;
 
   const handlePortalSwitch = (portal) => {
     setActivePortal(portal);
